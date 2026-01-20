@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>দোকান ড্যাশবোর্ড - DrishtiEshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-green-500 to-teal-500 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold" id="shopName">আমার দোকান</h1>
+                <p class="text-sm opacity-90" id="shopPhone"></p>
+            </div>
+            <button onclick="logout()" class="bg-white text-green-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                লগআউট
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-4">
+        <!-- Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-gray-600 text-sm">মোট পণ্য</h3>
+                <p class="text-3xl font-bold text-green-600" id="totalProducts">0</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-gray-600 text-sm">সক্রিয় পণ্য</h3>
+                <p class="text-3xl font-bold text-blue-600" id="activeProducts">0</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-gray-600 text-sm">মোট বিক্রয়</h3>
+                <p class="text-3xl font-bold text-purple-600" id="totalSales">0</p>
+            </div>
+        </div>
+
+        <!-- Add Product Button -->
+        <div class="mb-4">
+            <button onclick="showAddProductModal()" 
+                class="bg-gradient-to-r from-green-500 to-teal-500 text-white px-6 py-3 rounded-lg font-bold hover:from-green-600 hover:to-teal-600">
+                + নতুন পণ্য যোগ করুন
+            </button>
+        </div>
+
+        <!-- Products Table -->
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <div class="p-4 bg-gray-50 border-b">
+                <h2 class="text-xl font-bold text-gray-800">আমার পণ্যসমূহ</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left">ছবি</th>
+                            <th class="px-4 py-3 text-left">পণ্যের নাম</th>
+                            <th class="px-4 py-3 text-left">ক্যাটাগরি</th>
+                            <th class="px-4 py-3 text-left">মূল্য</th>
+                            <th class="px-4 py-3 text-left">ছাড়</th>
+                            <th class="px-4 py-3 text-left">স্টক</th>
+                            <th class="px-4 py-3 text-left">স্ট্যাটাস</th>
+                            <th class="px-4 py-3 text-left">অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <tr>
+                            <td colspan="8" class="text-center py-8 text-gray-500">কোন পণ্য নেই</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4" id="modalTitle">নতুন পণ্য যোগ করুন</h2>
+            <form id="productForm" class="space-y-4">
+                <input type="hidden" id="productId">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">পণ্যের নাম *</label>
+                        <input type="text" id="productName" required 
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">ক্যাটাগরি *</label>
+                        <select id="productCategory" required 
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500">
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="ইলেকট্রনিক্স">ইলেকট্রনিক্স</option>
+                            <option value="ফ্যাশন">ফ্যাশন</option>
+                            <option value="মোবাইল">মোবাইল</option>
+                            <option value="কম্পিউটার">কম্পিউটার</option>
+                            <option value="হোম অ্যাপ্লায়েন্স">হোম অ্যাপ্লায়েন্স</option>
+                            <option value="বই">বই</option>
+                            <option value="খেলনা">খেলনা</option>
+                            <option value="অন্যান্য">অন্যান্য</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">মূল্য (৳) *</label>
+                        <input type="number" id="productPrice" required min="0" 
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">ছাড় (%)</label>
+                        <input type="number" id="productDiscount" min="0" max="100" value="0"
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">স্টক সংখ্যা *</label>
+                        <input type="number" id="productStock" required min="0" 
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">স্ট্যাটাস</label>
+                        <select id="productStatus" 
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500">
+                            <option value="active">সক্রিয়</option>
+                            <option value="inactive">নিষ্ক্রিয়</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">ছবির URL *</label>
+                    <input type="url" id="productImage" required 
+                        class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500"
+                        placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">বর্ণনা</label>
+                    <textarea id="productDescription" rows="3"
+                        class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" 
+                        class="flex-1 bg-green-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-green-600">
+                        সংরক্ষণ করুন
+                    </button>
+                    <button type="button" onclick="closeProductModal()" 
+                        class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-bold hover:bg-gray-400">
+                        বাতিল
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentShop = null;
+
+        // Check authentication
+        if (localStorage.getItem('shopOwnerLoggedIn') !== 'true') {
+            window.location.href = 'shop-owner-login.html';
+        }
+
+        // Load current shop
+        currentShop = JSON.parse(localStorage.getItem('currentShop'));
+        if (currentShop) {
+            document.getElementById('shopName').textContent = currentShop.shopName;
+            document.getElementById('shopPhone').textContent = currentShop.phone;
+        }
+
+        function logout() {
+            localStorage.removeItem('shopOwnerLoggedIn');
+            localStorage.removeItem('currentShop');
+            window.location.href = 'shop-owner-login.html';
+        }
+
+        function loadProducts() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const myProducts = products.filter(p => p.shopId === currentShop.id);
+            
+            const tbody = document.getElementById('productsTableBody');
+            
+            if (myProducts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center py-8 text-gray-500">কোন পণ্য নেই</td></tr>';
+            } else {
+                tbody.innerHTML = myProducts.map(product => {
+                    const discountedPrice = product.price - (product.price * product.discount / 100);
+                    return `
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="px-4 py-3">
+                                <img src="${product.image}" alt="${product.name}" class="w-16 h-16 object-cover rounded">
+                            </td>
+                            <td class="px-4 py-3 font-semibold">${product.name}</td>
+                            <td class="px-4 py-3">${product.category}</td>
+                            <td class="px-4 py-3">
+                                ${product.discount > 0 ? 
+                                    `<div><span class="line-through text-gray-400">৳${product.price}</span><br><span class="text-green-600 font-bold">৳${Math.round(discountedPrice)}</span></div>` :
+                                    `৳${product.price}`
+                                }
+                            </td>
+                            <td class="px-4 py-3">${product.discount}%</td>
+                            <td class="px-4 py-3">${product.stock}</td>
+                            <td class="px-4 py-3">
+                                <span class="px-2 py-1 rounded text-sm ${product.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}">
+                                    ${product.status === 'active' ? 'সক্রিয়' : 'নিষ্ক্রিয়'}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3">
+                                <button onclick="editProduct('${product.id}')" class="text-blue-600 hover:text-blue-800 mr-3">✏️</button>
+                                <button onclick="deleteProduct('${product.id}')" class="text-red-600 hover:text-red-800">🗑️</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // Update stats
+            document.getElementById('totalProducts').textContent = myProducts.length;
+            document.getElementById('activeProducts').textContent = myProducts.filter(p => p.status === 'active').length;
+            document.getElementById('totalSales').textContent = myProducts.reduce((sum, p) => sum + (p.sales || 0), 0);
+        }
+
+        function showAddProductModal() {
+            document.getElementById('modalTitle').textContent = 'নতুন পণ্য যোগ করুন';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function editProduct(productId) {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                document.getElementById('modalTitle').textContent = 'পণ্য সম্পাদনা করুন';
+                document.getElementById('productId').value = product.id;
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productDiscount').value = product.discount || 0;
+                document.getElementById('productStock').value = product.stock;
+                document.getElementById('productStatus').value = product.status;
+                document.getElementById('productImage').value = product.image;
+                document.getElementById('productDescription').value = product.description || '';
+                document.getElementById('productModal').classList.remove('hidden');
+            }
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('আপনি কি এই পণ্যটি মুছে ফেলতে চান?')) {
+                let products = JSON.parse(localStorage.getItem('products') || '[]');
+                products = products.filter(p => p.id !== productId);
+                localStorage.setItem('products', JSON.stringify(products));
+                loadProducts();
+            }
+        }
+
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const productId = document.getElementById('productId').value;
+            const productData = {
+                id: productId || 'prod_' + Date.now(),
+                shopId: currentShop.id,
+                shopName: currentShop.shopName,
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                price: parseInt(document.getElementById('productPrice').value),
+                discount: parseInt(document.getElementById('productDiscount').value) || 0,
+                stock: parseInt(document.getElementById('productStock').value),
+                status: document.getElementById('productStatus').value,
+                image: document.getElementById('productImage').value,
+                description: document.getElementById('productDescription').value,
+                rating: 4.5,
+                reviews: 0,
+                sales: 0,
+                createdAt: new Date().toISOString()
+            };
+
+            let products = JSON.parse(localStorage.getItem('products') || '[]');
+            
+            if (productId) {
+                // Update existing product
+                const index = products.findIndex(p => p.id === productId);
+                if (index !== -1) {
+                    products[index] = {...products[index], ...productData};
+                }
+            } else {
+                // Add new product
+                products.push(productData);
+            }
+
+            localStorage.setItem('products', JSON.stringify(products));
+            closeProductModal();
+            loadProducts();
+        });
+
+        // Load products on page load
+        loadProducts();
+    </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initialize Sample Data - Drishtieshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white rounded-lg shadow-xl p-8 max-w-2xl w-full">
+        <h1 class="text-3xl font-bold mb-6 text-center text-orange-500">ডাটা ইনিশিয়ালাইজ করুন</h1>
+        
+        <div class="space-y-4 mb-6">
+            <div class="p-4 bg-blue-50 rounded-lg">
+                <h3 class="font-bold mb-2">🔐 Super Admin</h3>
+                <p class="text-sm">Email: admin@drishtieshop.com</p>
+                <p class="text-sm">Password: admin123</p>
+            </div>
+
+            <div class="p-4 bg-green-50 rounded-lg">
+                <h3 class="font-bold mb-2">👥 Sample Data Includes:</h3>
+                <ul class="text-sm list-disc list-inside space-y-1">
+                    <li>3 Admins</li>
+                    <li>5 Shop Owners with shops</li>
+                    <li>20+ Sample Products</li>
+                </ul>
+            </div>
+        </div>
+
+        <button onclick="initializeData()" 
+            class="w-full bg-orange-500 text-white py-3 rounded-lg font-bold hover:bg-orange-600 mb-4">
+            ডাটা ইনিশিয়ালাইজ করুন
+        </button>
+
+        <button onclick="clearAllData()" 
+            class="w-full bg-red-500 text-white py-3 rounded-lg font-bold hover:bg-red-600 mb-4">
+            সব ডাটা মুছে ফেলুন
+        </button>
+
+        <div id="message" class="hidden p-4 rounded-lg mb-4"></div>
+
+        <div class="text-center">
+            <a href="index.html" class="text-orange-500 hover:underline">← মূল পাতায় যান</a>
+        </div>
+    </div>
+
+    <script>
+        function initializeData() {
+            // Initialize Admins
+            const admins = [
+                {
+                    id: 'admin_1',
+                    email: 'admin1@drishtieshop.com',
+                    password: 'admin123',
+                    name: 'Main Admin',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'admin_2',
+                    email: 'admin2@drishtieshop.com',
+                    password: 'admin456',
+                    name: 'Sales Admin',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'admin_3',
+                    email: 'admin3@drishtieshop.com',
+                    password: 'admin789',
+                    name: 'Support Admin',
+                    createdAt: new Date().toISOString()
+                }
+            ];
+
+            // Initialize Shops
+            const shops = [
+                {
+                    id: 'shop_1',
+                    shopName: 'Tech Master',
+                    phone: '01712345678',
+                    password: 'shop123',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'shop_2',
+                    shopName: 'Fashion Store',
+                    phone: '01812345678',
+                    password: 'shop456',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'shop_3',
+                    shopName: 'Home Mart',
+                    phone: '01912345678',
+                    password: 'shop789',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'shop_4',
+                    shopName: 'Sports Hub',
+                    phone: '01612345678',
+                    password: 'shop321',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'shop_5',
+                    shopName: 'Book World',
+                    phone: '01512345678',
+                    password: 'shop654',
+                    createdAt: new Date().toISOString()
+                }
+            ];
+
+            // Initialize Products
+            const products = [
+                // Tech Master Products
+                {
+                    id: 'prod_1',
+                    shopId: 'shop_1',
+                    shopName: 'Tech Master',
+                    name: 'Samsung Galaxy A54 5G',
+                    category: 'মোবাইল',
+                    price: 42990,
+                    discount: 15,
+                    stock: 50,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400',
+                    description: '8GB RAM, 128GB Storage, 50MP Camera',
+                    rating: 4.5,
+                    reviews: 120,
+                    sales: 45,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_2',
+                    shopId: 'shop_1',
+                    shopName: 'Tech Master',
+                    name: 'Apple MacBook Air M2',
+                    category: 'কম্পিউটার',
+                    price: 125000,
+                    discount: 10,
+                    stock: 15,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400',
+                    description: '13.6-inch, 8GB RAM, 256GB SSD',
+                    rating: 4.9,
+                    reviews: 85,
+                    sales: 28,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_3',
+                    shopId: 'shop_1',
+                    shopName: 'Tech Master',
+                    name: 'Sony WH-1000XM5 Headphones',
+                    category: 'ইলেকট্রনিক্স',
+                    price: 35000,
+                    discount: 20,
+                    stock: 30,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400',
+                    description: 'Wireless Noise-Cancelling Headphones',
+                    rating: 4.7,
+                    reviews: 200,
+                    sales: 150,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_4',
+                    shopId: 'shop_1',
+                    shopName: 'Tech Master',
+                    name: 'iPad Air 10.9 inch',
+                    category: 'ইলেকট্রনিক্স',
+                    price: 75000,
+                    discount: 8,
+                    stock: 20,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400',
+                    description: '64GB WiFi, M1 Chip, Space Grey',
+                    rating: 4.8,
+                    reviews: 95,
+                    sales: 62,
+                    createdAt: new Date().toISOString()
+                },
+
+                // Fashion Store Products
+                {
+                    id: 'prod_5',
+                    shopId: 'shop_2',
+                    shopName: 'Fashion Store',
+                    name: 'Mens Premium T-Shirt',
+                    category: 'ফ্যাশন',
+                    price: 899,
+                    discount: 30,
+                    stock: 100,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400',
+                    description: 'Cotton fabric, Multiple colors available',
+                    rating: 4.3,
+                    reviews: 450,
+                    sales: 320,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_6',
+                    shopId: 'shop_2',
+                    shopName: 'Fashion Store',
+                    name: 'Ladies Kurti Collection',
+                    category: 'ফ্যাশন',
+                    price: 1299,
+                    discount: 25,
+                    stock: 75,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1583391733981-15eb5d3e3934?w=400',
+                    description: 'Designer Kurti, Premium fabric',
+                    rating: 4.6,
+                    reviews: 280,
+                    sales: 210,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_7',
+                    shopId: 'shop_2',
+                    shopName: 'Fashion Store',
+                    name: 'Leather Wallet for Men',
+                    category: 'ফ্যাশন',
+                    price: 599,
+                    discount: 40,
+                    stock: 120,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=400',
+                    description: 'Genuine leather, Multiple card slots',
+                    rating: 4.4,
+                    reviews: 550,
+                    sales: 430,
+                    createdAt: new Date().toISOString()
+                },
+
+                // Home Mart Products
+                {
+                    id: 'prod_8',
+                    shopId: 'shop_3',
+                    shopName: 'Home Mart',
+                    name: 'Air Fryer 5L Capacity',
+                    category: 'হোম অ্যাপ্লায়েন্স',
+                    price: 5999,
+                    discount: 15,
+                    stock: 40,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1585937393219-d0b6b1cc4f4f?w=400',
+                    description: 'Digital display, 1400W power',
+                    rating: 4.5,
+                    reviews: 180,
+                    sales: 125,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_9',
+                    shopId: 'shop_3',
+                    shopName: 'Home Mart',
+                    name: 'Rice Cooker 1.8L',
+                    category: 'হোম অ্যাপ্লায়েন্স',
+                    price: 2499,
+                    discount: 20,
+                    stock: 60,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1585515320310-259814833e62?w=400',
+                    description: 'Non-stick inner pot, Auto keep warm',
+                    rating: 4.2,
+                    reviews: 320,
+                    sales: 275,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_10',
+                    shopId: 'shop_3',
+                    shopName: 'Home Mart',
+                    name: 'Blender Juicer 2L',
+                    category: 'হোম অ্যাপ্লায়েন্স',
+                    price: 3299,
+                    discount: 18,
+                    stock: 35,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=400',
+                    description: '600W motor, Stainless steel blades',
+                    rating: 4.6,
+                    reviews: 210,
+                    sales: 165,
+                    createdAt: new Date().toISOString()
+                },
+
+                // Sports Hub Products
+                {
+                    id: 'prod_11',
+                    shopId: 'shop_4',
+                    shopName: 'Sports Hub',
+                    name: 'Yoga Mat Premium 6mm',
+                    category: 'খেলনা',
+                    price: 1299,
+                    discount: 25,
+                    stock: 80,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400',
+                    description: 'Non-slip surface, Eco-friendly material',
+                    rating: 4.7,
+                    reviews: 340,
+                    sales: 290,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_12',
+                    shopId: 'shop_4',
+                    shopName: 'Sports Hub',
+                    name: 'Dumbbell Set 20KG',
+                    category: 'খেলনা',
+                    price: 4999,
+                    discount: 15,
+                    stock: 45,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400',
+                    description: 'Adjustable weight, Rubber coated',
+                    rating: 4.5,
+                    reviews: 150,
+                    sales: 98,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_13',
+                    shopId: 'shop_4',
+                    shopName: 'Sports Hub',
+                    name: 'Running Shoes Premium',
+                    category: 'খেলনা',
+                    price: 3499,
+                    discount: 30,
+                    stock: 65,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400',
+                    description: 'Breathable mesh, Cushioned sole',
+                    rating: 4.8,
+                    reviews: 420,
+                    sales: 385,
+                    createdAt: new Date().toISOString()
+                },
+
+                // Book World Products
+                {
+                    id: 'prod_14',
+                    shopId: 'shop_5',
+                    shopName: 'Book World',
+                    name: 'হুমায়ূন আহমেদ সমগ্র ১',
+                    category: 'বই',
+                    price: 450,
+                    discount: 10,
+                    stock: 100,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400',
+                    description: 'Popular Bangla novels collection',
+                    rating: 4.9,
+                    reviews: 890,
+                    sales: 750,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_15',
+                    shopId: 'shop_5',
+                    shopName: 'Book World',
+                    name: 'English Grammar Book',
+                    category: 'বই',
+                    price: 350,
+                    discount: 15,
+                    stock: 75,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=400',
+                    description: 'Complete grammar guide for students',
+                    rating: 4.4,
+                    reviews: 520,
+                    sales: 445,
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'prod_16',
+                    shopId: 'shop_5',
+                    shopName: 'Book World',
+                    name: 'Programming with Python',
+                    category: 'বই',
+                    price: 899,
+                    discount: 20,
+                    stock: 40,
+                    status: 'active',
+                    image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=400',
+                    description: 'Beginner to advanced Python guide',
+                    rating: 4.7,
+                    reviews: 310,
+                    sales: 265,
+                    createdAt: new Date().toISOString()
+                }
+            ];
+
+            // Save to localStorage
+            localStorage.setItem('admins', JSON.stringify(admins));
+            localStorage.setItem('shops', JSON.stringify(shops));
+            localStorage.setItem('products', JSON.stringify(products));
+
+            showMessage('সফলভাবে ডাটা ইনিশিয়ালাইজ হয়েছে! এখন আপনি সিস্টেম ব্যবহার করতে পারবেন।', 'success');
+        }
+
+        function clearAllData() {
+            if (confirm('আপনি কি সব ডাটা মুছে ফেলতে চান?')) {
+                localStorage.removeItem('admins');
+                localStorage.removeItem('shops');
+                localStorage.removeItem('products');
+                localStorage.removeItem('cart');
+                localStorage.removeItem('superAdminLoggedIn');
+                localStorage.removeItem('adminLoggedIn');
+                localStorage.removeItem('shopOwnerLoggedIn');
+                localStorage.removeItem('currentAdmin');
+                localStorage.removeItem('currentShop');
+                
+                showMessage('সব ডাটা মুছে ফেলা হয়েছে!', 'error');
+            }
+        }
+
+        function showMessage(text, type) {
+            const message = document.getElementById('message');
+            message.textContent = text;
+            message.className = `p-4 rounded-lg mb-4 ${type === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`;
+            message.classList.remove('hidden');
+            
+            setTimeout(() => {
+                message.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

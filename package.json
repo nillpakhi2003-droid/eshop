@@ -1,0 +1,27 @@
+{
+  "name": "drishtieshop-backend",
+  "version": "0.1.0",
+  "description": "Medusa v2 Multi-Vendor Marketplace",
+  "main": "index.js",
+  "scripts": {
+    "dev": "medusa develop",
+    "build": "medusa build",
+    "start": "medusa start",
+    "db:migrate": "medusa db:migrate",
+    "db:generate": "medusa db:generate",
+    "db:seed": "medusa db:seed"
+  },
+  "dependencies": {
+    "@medusajs/medusa": "latest",
+    "@medusajs/framework": "latest",
+    "@medusajs/utils": "latest",
+    "awilix": "^8.0.1",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@medusajs/cli": "latest",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.0"
+  }
+}

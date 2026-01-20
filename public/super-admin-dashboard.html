@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard - Drishtieshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">👑</span>
+                    <div>
+                        <h1 class="text-2xl font-bold">Super Admin Dashboard</h1>
+                        <p class="text-sm opacity-90">Complete System Control</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="bg-white text-purple-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Total Admins</p>
+                        <p class="text-3xl font-bold text-purple-600 mt-2" id="totalAdmins">5</p>
+                    </div>
+                    <div class="p-3 bg-purple-100 rounded-full">
+                        <span class="text-2xl">👥</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Total Shops</p>
+                        <p class="text-3xl font-bold text-blue-600 mt-2">1,234</p>
+                    </div>
+                    <div class="p-3 bg-blue-100 rounded-full">
+                        <span class="text-2xl">🏪</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Total Products</p>
+                        <p class="text-3xl font-bold text-green-600 mt-2">45,678</p>
+                    </div>
+                    <div class="p-3 bg-green-100 rounded-full">
+                        <span class="text-2xl">📦</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Revenue</p>
+                        <p class="text-3xl font-bold text-orange-600 mt-2">৳2.5M</p>
+                    </div>
+                    <div class="p-3 bg-orange-100 rounded-full">
+                        <span class="text-2xl">💰</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Management -->
+        <div class="bg-white rounded-lg shadow mb-8">
+            <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                <h2 class="text-xl font-semibold text-gray-900">Admin Management</h2>
+                <button onclick="openAddAdminModal()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 font-medium">
+                    + Add New Admin
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Phone</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Created Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody" class="bg-white divide-y divide-gray-200">
+                        <!-- Admins will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Admin Modal -->
+    <div id="addAdminModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full">
+            <h3 class="text-2xl font-bold mb-6">Add New Admin</h3>
+            <form id="addAdminForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" id="adminName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" id="adminEmail" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                    <input type="tel" id="adminPhone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="adminPassword" required readonly class="flex-1 px-4 py-2 border border-gray-300 rounded-lg bg-gray-50">
+                        <button type="button" onclick="generatePassword()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                            Generate
+                        </button>
+                    </div>
+                </div>
+                <div class="flex gap-3 mt-6">
+                    <button type="submit" class="flex-1 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 font-medium">
+                        Create Admin
+                    </button>
+                    <button type="button" onclick="closeAddAdminModal()" class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400 font-medium">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Password Modal -->
+    <div id="viewPasswordModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full">
+            <h3 class="text-2xl font-bold mb-6">Admin Credentials</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                    <input type="text" id="viewAdminName" readonly class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="text" id="viewAdminEmail" readonly class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="viewAdminPassword" readonly class="flex-1 px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 font-mono">
+                        <button onclick="copyPassword()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+                <button onclick="regenerateAdminPassword()" class="w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 font-medium">
+                    Regenerate Password
+                </button>
+            </div>
+            <button onclick="closeViewPasswordModal()" class="w-full mt-4 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400 font-medium">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Check if logged in
+        if (!localStorage.getItem('superAdminLoggedIn')) {
+            window.location.href = '/super-admin-login.html';
+        }
+
+        // Sample admin data
+        let admins = JSON.parse(localStorage.getItem('admins')) || [
+            { id: 1, name: 'Admin One', email: 'admin1@drishtieshop.com', phone: '01712345678', password: 'admin123', date: '2024-01-15', status: 'Active' },
+            { id: 2, name: 'Admin Two', email: 'admin2@drishtieshop.com', phone: '01812345678', password: 'admin456', date: '2024-02-20', status: 'Active' },
+            { id: 3, name: 'Admin Three', email: 'admin3@drishtieshop.com', phone: '01912345678', password: 'admin789', date: '2024-03-10', status: 'Active' },
+        ];
+
+        let currentViewingAdmin = null;
+
+        function loadAdmins() {
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = admins.map(admin => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">#${admin.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${admin.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${admin.email}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${admin.phone}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${admin.date}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                            ${admin.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                        <button onclick="viewPassword(${admin.id})" class="text-blue-600 hover:text-blue-900">View Password</button>
+                        <button onclick="deleteAdmin(${admin.id})" class="text-red-600 hover:text-red-900">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('totalAdmins').textContent = admins.length;
+        }
+
+        function generatePassword() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let password = '';
+            for (let i = 0; i < 12; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('adminPassword').value = password;
+        }
+
+        function openAddAdminModal() {
+            document.getElementById('addAdminModal').classList.remove('hidden');
+            generatePassword();
+        }
+
+        function closeAddAdminModal() {
+            document.getElementById('addAdminModal').classList.add('hidden');
+            document.getElementById('addAdminForm').reset();
+        }
+
+        function viewPassword(adminId) {
+            const admin = admins.find(a => a.id === adminId);
+            if (admin) {
+                currentViewingAdmin = admin;
+                document.getElementById('viewAdminName').value = admin.name;
+                document.getElementById('viewAdminEmail').value = admin.email;
+                document.getElementById('viewAdminPassword').value = admin.password;
+                document.getElementById('viewPasswordModal').classList.remove('hidden');
+            }
+        }
+
+        function closeViewPasswordModal() {
+            document.getElementById('viewPasswordModal').classList.add('hidden');
+            currentViewingAdmin = null;
+        }
+
+        function copyPassword() {
+            const password = document.getElementById('viewAdminPassword').value;
+            navigator.clipboard.writeText(password);
+            alert('Password copied to clipboard!');
+        }
+
+        function regenerateAdminPassword() {
+            if (currentViewingAdmin) {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+                let newPassword = '';
+                for (let i = 0; i < 12; i++) {
+                    newPassword += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                currentViewingAdmin.password = newPassword;
+                document.getElementById('viewAdminPassword').value = newPassword;
+                localStorage.setItem('admins', JSON.stringify(admins));
+                alert('New password generated!');
+            }
+        }
+
+        function deleteAdmin(adminId) {
+            if (confirm('Are you sure you want to delete this admin?')) {
+                admins = admins.filter(a => a.id !== adminId);
+                localStorage.setItem('admins', JSON.stringify(admins));
+                loadAdmins();
+            }
+        }
+
+        document.getElementById('addAdminForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newAdmin = {
+                id: admins.length > 0 ? Math.max(...admins.map(a => a.id)) + 1 : 1,
+                name: document.getElementById('adminName').value,
+                email: document.getElementById('adminEmail').value,
+                phone: document.getElementById('adminPhone').value,
+                password: document.getElementById('adminPassword').value,
+                date: new Date().toISOString().split('T')[0],
+                status: 'Active'
+            };
+            admins.push(newAdmin);
+            localStorage.setItem('admins', JSON.stringify(admins));
+            loadAdmins();
+            closeAddAdminModal();
+            alert('Admin created successfully!');
+        });
+
+        function logout() {
+            localStorage.removeItem('superAdminLoggedIn');
+            window.location.href = '/super-admin-login.html';
+        }
+
+        // Load admins on page load
+        loadAdmins();
+        localStorage.setItem('admins', JSON.stringify(admins));
+    </script>
+</body>
+</html>

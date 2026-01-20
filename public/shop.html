@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="shopTitle">দোকান - DrishtiEshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-2 text-gray-600 hover:text-orange-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span class="font-semibold">মূল পাতায় ফিরে যান</span>
+                </a>
+                
+                <button onclick="toggleCart()" class="relative flex items-center text-gray-600 hover:text-orange-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-orange-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shop Banner -->
+    <section class="max-w-7xl mx-auto px-4 py-6">
+        <div class="bg-gradient-to-r from-orange-500 to-pink-500 rounded-lg p-8 text-white relative">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div id="shopLogo" class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-4xl font-bold text-orange-500 shadow-lg">
+                    TM
+                </div>
+                <div class="flex-1 text-center md:text-left">
+                    <h1 id="shopName" class="text-3xl font-bold mb-2">লোড হচ্ছে...</h1>
+                    <p id="shopPhone" class="text-sm opacity-90 mb-3"></p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="text-yellow-300">★★★★★</span>
+                            <span id="shopRating">(4.8)</span>
+                        </div>
+                        <div>📦 <span id="productCount">0</span> পণ্য</div>
+                        <div>👥 <span id="followerCount">0</span> Followers</div>
+                    </div>
+                </div>
+                <div>
+                    <button class="bg-white text-orange-500 px-6 py-3 rounded-lg font-bold hover:bg-gray-100">
+                        + ফলো করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Stats -->
+    <section class="max-w-7xl mx-auto px-4 py-2">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white p-4 rounded-lg shadow text-center">
+                <p class="text-2xl font-bold text-green-600" id="activeProducts">0</p>
+                <p class="text-sm text-gray-600">সক্রিয় পণ্য</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow text-center">
+                <p class="text-2xl font-bold text-blue-600" id="totalSold">0</p>
+                <p class="text-sm text-gray-600">মোট বিক্রয়</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow text-center">
+                <p class="text-2xl font-bold text-purple-600">4.8</p>
+                <p class="text-sm text-gray-600">গড় রেটিং</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow text-center">
+                <p class="text-2xl font-bold text-orange-600">98%</p>
+                <p class="text-sm text-gray-600">পজিটিভ রিভিউ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Filter -->
+    <section class="max-w-7xl mx-auto px-4 py-4">
+        <div class="bg-white rounded-lg shadow p-4">
+            <div class="flex flex-wrap gap-2" id="categoryFilters">
+                <button onclick="filterProducts('')" class="px-4 py-2 bg-orange-500 text-white rounded-lg text-sm font-semibold hover:bg-orange-600">
+                    সব পণ্য
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="max-w-7xl mx-auto px-4 py-6">
+        <h2 class="text-2xl font-bold mb-4">পণ্যসমূহ</h2>
+        <div id="productsContainer" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <p class="col-span-full text-center text-gray-500 py-8">পণ্য লোড হচ্ছে...</p>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="hidden fixed right-0 top-0 h-full w-96 bg-white shadow-2xl z-50 flex flex-col">
+        <div class="p-4 bg-orange-500 text-white flex justify-between items-center">
+            <h2 class="text-xl font-bold">আপনার কার্ট</h2>
+            <button onclick="toggleCart()" class="text-2xl">&times;</button>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-4">
+            <p class="text-center text-gray-500 py-8">কার্ট খালি</p>
+        </div>
+        <div class="p-4 border-t">
+            <div class="flex justify-between mb-4 text-lg font-bold">
+                <span>মোট:</span>
+                <span id="cartTotal">৳0</span>
+            </div>
+            <button class="w-full bg-orange-500 text-white py-3 rounded-lg font-bold hover:bg-orange-600">
+                চেকআউট করুন
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        let currentShop = null;
+        let currentFilter = '';
+
+        const colorPalette = [
+            'from-blue-400 to-blue-600',
+            'from-pink-400 to-pink-600',
+            'from-green-400 to-green-600',
+            'from-purple-400 to-purple-600',
+            'from-orange-400 to-orange-600',
+            'from-red-400 to-red-600',
+            'from-indigo-400 to-indigo-600',
+            'from-cyan-400 to-cyan-600'
+        ];
+
+        function getInitials(name) {
+            return name.split(' ').map(word => word[0]).join('').substring(0, 2).toUpperCase();
+        }
+
+        function loadShop() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const shopId = urlParams.get('id');
+            
+            const shops = JSON.parse(localStorage.getItem('shops') || '[]');
+            currentShop = shops.find(s => s.id === shopId);
+            
+            if (!currentShop) {
+                document.getElementById('shopName').textContent = 'দোকান পাওয়া যায়নি';
+                return;
+            }
+
+            // Update shop info
+            document.getElementById('shopTitle').textContent = `${currentShop.shopName} - DrishtiEshop`;
+            document.getElementById('shopName').textContent = currentShop.shopName;
+            document.getElementById('shopPhone').textContent = currentShop.phone;
+            document.getElementById('shopLogo').textContent = getInitials(currentShop.shopName);
+            
+            // Load products for this shop
+            loadProducts();
+            updateStats();
+        }
+
+        function updateStats() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const shopProducts = products.filter(p => p.shopId === currentShop.id);
+            const activeProducts = shopProducts.filter(p => p.status === 'active');
+            
+            document.getElementById('productCount').textContent = activeProducts.length;
+            document.getElementById('activeProducts').textContent = activeProducts.length;
+            document.getElementById('totalSold').textContent = shopProducts.reduce((sum, p) => sum + (p.sales || 0), 0);
+            
+            // Get unique categories
+            const categories = [...new Set(shopProducts.map(p => p.category))];
+            const filterContainer = document.getElementById('categoryFilters');
+            
+            if (categories.length > 0) {
+                const categoryButtons = categories.map(cat => `
+                    <button onclick="filterProducts('${cat}')" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-300">
+                        ${cat}
+                    </button>
+                `).join('');
+                
+                filterContainer.innerHTML = `
+                    <button onclick="filterProducts('')" class="px-4 py-2 bg-orange-500 text-white rounded-lg text-sm font-semibold hover:bg-orange-600">
+                        সব পণ্য
+                    </button>
+                    ${categoryButtons}
+                `;
+            }
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            loadProducts();
+        }
+
+        function loadProducts() {
+            if (!currentShop) return;
+            
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            let shopProducts = products.filter(p => p.shopId === currentShop.id && p.status === 'active');
+            
+            if (currentFilter) {
+                shopProducts = shopProducts.filter(p => p.category === currentFilter);
+            }
+            
+            const container = document.getElementById('productsContainer');
+            
+            if (shopProducts.length === 0) {
+                container.innerHTML = '<p class="col-span-full text-center text-gray-500 py-8">কোন পণ্য নেই।</p>';
+                return;
+            }
+
+            container.innerHTML = shopProducts.map(product => {
+                const discountedPrice = product.price - (product.price * product.discount / 100);
+                
+                return `
+                    <div class="bg-white rounded-lg shadow hover:shadow-lg transition p-4">
+                        <div class="relative">
+                            <img src="${product.image}" alt="${product.name}" 
+                                class="w-full h-40 object-cover rounded-lg mb-3" 
+                                onerror="this.src='https://via.placeholder.com/300x200?text=${encodeURIComponent(product.name)}'">
+                            ${product.discount > 0 ? `<div class="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded">-${product.discount}%</div>` : ''}
+                        </div>
+                        <h3 class="text-sm text-gray-800 mb-2 line-clamp-2 h-10">${product.name}</h3>
+                        <div class="mb-2">
+                            ${product.discount > 0 ? `
+                                <p class="text-orange-500 font-bold">৳${Math.round(discountedPrice)}</p>
+                                <p class="text-gray-400 text-xs line-through">৳${product.price}</p>
+                            ` : `
+                                <p class="text-orange-500 font-bold">৳${product.price}</p>
+                            `}
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="text-yellow-400 text-xs">★★★★☆</div>
+                            <div class="text-xs text-gray-500">Stock: ${product.stock}</div>
+                        </div>
+                        <button onclick="addToCart('${product.id}')" 
+                            class="w-full bg-orange-500 text-white py-2 rounded hover:bg-orange-600 text-sm font-semibold ${product.stock === 0 ? 'opacity-50 cursor-not-allowed' : ''}"
+                            ${product.stock === 0 ? 'disabled' : ''}>
+                            ${product.stock === 0 ? 'স্টক নেই' : 'কার্টে যোগ করুন'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addToCart(productId) {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const product = products.find(p => p.id === productId);
+            
+            if (!product || product.stock === 0) {
+                alert('দুঃখিত, এই পণ্যটি স্টকে নেই।');
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.productId === productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity < product.stock) {
+                    existingItem.quantity++;
+                } else {
+                    alert('স্টকের চেয়ে বেশি পরিমাণ যোগ করা যাবে না।');
+                    return;
+                }
+            } else {
+                cart.push({
+                    productId: productId,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+            showNotification(product.name + ' কার্টে যোগ হয়েছে!');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.productId !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartQuantity(productId, change) {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const product = products.find(p => p.id === productId);
+            const cartItem = cart.find(item => item.productId === productId);
+            
+            if (cartItem) {
+                const newQuantity = cartItem.quantity + change;
+                
+                if (newQuantity <= 0) {
+                    removeFromCart(productId);
+                } else if (newQuantity <= product.stock) {
+                    cartItem.quantity = newQuantity;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-center text-gray-500 py-8">কার্ট খালি</p>';
+                cartTotal.textContent = '৳0';
+                return;
+            }
+            
+            let total = 0;
+            
+            cartItemsContainer.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.productId);
+                if (!product) return '';
+                
+                const price = product.price - (product.price * product.discount / 100);
+                const itemTotal = price * item.quantity;
+                total += itemTotal;
+                
+                return `
+                    <div class="flex gap-3 mb-4 pb-4 border-b">
+                        <img src="${product.image}" alt="${product.name}" class="w-20 h-20 object-cover rounded" 
+                            onerror="this.src='https://via.placeholder.com/80x80?text=Product'">
+                        <div class="flex-1">
+                            <h3 class="text-sm font-semibold mb-1">${product.name}</h3>
+                            <p class="text-xs text-gray-500 mb-2">${product.shopName}</p>
+                            <p class="text-orange-500 font-bold mb-2">৳${Math.round(price)}</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="updateCartQuantity('${product.id}', -1)" 
+                                    class="w-6 h-6 bg-gray-200 rounded flex items-center justify-center hover:bg-gray-300">-</button>
+                                <span class="text-sm font-semibold">${item.quantity}</span>
+                                <button onclick="updateCartQuantity('${product.id}', 1)" 
+                                    class="w-6 h-6 bg-gray-200 rounded flex items-center justify-center hover:bg-gray-300">+</button>
+                                <button onclick="removeFromCart('${product.id}')" 
+                                    class="ml-auto text-red-500 hover:text-red-700 text-sm">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            cartTotal.textContent = `৳${Math.round(total)}`;
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('hidden');
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Load shop on page load
+        loadShop();
+        updateCartUI();
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>দোকান মালিক লগইন - DrishtiEshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-green-400 to-teal-500 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">🏪 দোকান মালিক লগইন</h1>
+            <p class="text-gray-600">আপনার দোকান পরিচালনা করুন</p>
+        </div>
+
+        <div id="errorMessage" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
+
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">ফোন নম্বর</label>
+                <input type="tel" id="phone" required 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                    placeholder="01XXXXXXXXX">
+            </div>
+
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">পাসওয়ার্ড</label>
+                <input type="password" id="password" required 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                    placeholder="আপনার পাসওয়ার্ড">
+            </div>
+
+            <button type="submit" 
+                class="w-full bg-gradient-to-r from-green-500 to-teal-500 text-white font-bold py-3 px-6 rounded-lg hover:from-green-600 hover:to-teal-600 transition duration-300">
+                লগইন করুন
+            </button>
+        </form>
+
+        <div class="mt-6 text-center">
+            <a href="index.html" class="text-green-600 hover:text-green-700 text-sm">← মূল পাতায় ফিরে যান</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+
+            // Get shops from localStorage
+            const shops = JSON.parse(localStorage.getItem('shops') || '[]');
+            
+            // Find matching shop
+            const shop = shops.find(s => s.phone === phone && s.password === password);
+
+            if (shop) {
+                // Store login state
+                localStorage.setItem('shopOwnerLoggedIn', 'true');
+                localStorage.setItem('currentShop', JSON.stringify(shop));
+                window.location.href = 'shop-owner-dashboard.html';
+            } else {
+                errorMessage.textContent = 'ফোন নম্বর বা পাসওয়ার্ড ভুল!';
+                errorMessage.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
